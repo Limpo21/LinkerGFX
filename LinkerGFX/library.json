@@ -1,0 +1,21 @@
+{
+  "name": "LinkerGFX",
+  "version": "1.0.0",
+  "description": "Универсальная шаблонная графическая библиотека для SPI TFT-дисплеев (AVR, ESP32, STM32). Собственный printf, спрайты, повороты фигур и рукописные шрифты.",
+  "keywords": "tft, display, graphics, spi, esp32, avr, stm32, printf, sprite",
+  "authors": [
+    {
+      "name": "Limpo21",
+      "url": "https://github.com/Limpo21",
+      "maintainer": true
+    }
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "frameworks": "*",
+  "platforms": "*",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Limpo21/LinkerGFX.git"
+  },
+  "headers": "LinkerGFX.h"
+}

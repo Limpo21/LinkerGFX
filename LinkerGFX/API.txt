@@ -1,0 +1,104 @@
+РУКОВОДСТВО ПО API LINKERGFX
+
+Введение
+Все цвета в библиотеке задаются в формате RGB888 (например, 0xFF0000 — красный, 0x00FF00 — зеленый). Библиотека сама конвертирует их в RGB565 для дисплея. Координаты X и Y начинаются с 0 (левый верхний угол).
+
+ИНИЦИАЛИЗАЦИЯ И УПРАВЛЕНИЕ
+
+bool begin()
+Запускает процесс инициализации дисплея. Возвращает true, если инициализация прошла успешно.
+Если в CompilingIF.h включен TFT_INIT_MODE 1 (неблокирующий), эту функцию нужно вызывать в setup(), а в loop() постоянно вызывать update().
+
+bool update()
+Продолжает инициализацию по шагам (только для TFT_INIT_MODE 1). Возвращает true, когда дисплей полностью готов.
+
+void DrawClear(uint32_t color)
+Полностью заливает экран указанным цветом. Также сохраняет этот цвет как фоновый (для спрайтов и прозрачного текста).
+
+void SetRotation(uint8_t rotation)
+Поворачивает экран. Принимает значения от 0 до 3 (0, 90, 180, 270 градусов).
+
+ГРАФИЧЕСКИЕ ПРИМИТИВЫ (БАЗОВЫЕ)
+
+void DrawPixel(int16_t x, int16_t y, uint32_t color)
+Закрашивает один пиксель.
+
+void DrawLine(int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint8_t thickness, uint32_t color)
+Рисует линию заданной толщины из точки (x1, y1) в точку (x2, y2).
+
+void FillRect(int16_t x, int16_t y, int16_t w, int16_t h, uint32_t color)
+Рисует закрашенный прямоугольник.
+
+void LineRect(int16_t x, int16_t y, int16_t w, int16_t h, uint8_t thickness, uint32_t color)
+Рисует контур прямоугольника.
+
+void FillCircle(int16_t x0, int16_t y0, int16_t radius, uint32_t color)
+Рисует закрашенный круг. x0 и y0 — центр.
+
+void LineCircle(int16_t x0, int16_t y0, int16_t radius, uint8_t thickness, uint32_t color)
+Рисует контур круга.
+
+СЛОЖНЫЕ ФИГУРЫ (Требуют включения в CompilingIF.h)
+
+void FillOval(int16_t cx, int16_t cy, int16_t w, int16_t h, int16_t angle, uint32_t color)
+Рисует закрашенный овал с возможностью поворота.
+cx и cy — центр. w и h — ширина и высота. angle — угол поворота (0-360).
+
+void LineOval(int16_t cx, int16_t cy, int16_t w, int16_t h, uint8_t thickness, int16_t angle, uint32_t color)
+Рисует контур овала с поворотом. Центр задается так же, как у FillOval.
+
+void FillRectRot(int16_t cx, int16_t cy, int16_t w, int16_t h, int16_t angle, uint8_t radius, uint32_t color)
+Закрашенный прямоугольник с поворотом и опциональным скруглением углов.
+radius — радиус скругления (0, если не нужно).
+
+void LineRectRot(int16_t cx, int16_t cy, int16_t w, int16_t h, uint8_t thickness, int16_t angle, uint8_t radius, uint32_t color)
+Контур прямоугольника с поворотом и скруглением.
+
+void FillTriangle(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t x3, int16_t y3, uint32_t color)
+Закрашенный треугольник по трем точкам.
+
+void FillTriangleRot(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t x3, int16_t y3, int16_t angle, uint32_t color)
+Закрашенный треугольник с поворотом вокруг своего центра.
+
+ТЕКСТ И PRINTF
+
+Библиотека поддерживает форматированный вывод как в обычном C.
+Доступные спецификаторы: %d, %i (целые), %s (строка), %c (символ), %u (unsigned).
+Если в CompilingIF.h включены дополнительные флаги, работают: %x (hex), %f (float), %b (binary) и другие.
+
+void DrawPrintf(int16_t x, int16_t y, const char* format, ...)
+Базовый вывод текста белым цветом на черном фоне, размер шрифта 1.
+
+void DrawPrintf(int16_t x, int16_t y, int fontSize, const char* format, ...)
+То же самое, но можно указать размер шрифта (1, 2, 3...).
+
+void DrawPrintf(int16_t x, int16_t y, uint32_t textColor, uint32_t bgColor, const char* format, ...)
+Вывод текста с указанием цвета текста и фона.
+
+void DrawPrintf(int16_t x, int16_t y, int fontSize, uint32_t textColor, uint32_t bgColor, const char* format, ...)
+Полный вариант: координаты, размер, цвета и строка.
+
+Прозрачный текст
+Если вместо цвета фона передать макрос TRANSPARENT, фон закрашиваться не будет. Текст ляжет поверх того, что уже нарисовано на экране.
+
+Русский язык
+В режиме TFT_PRINT_RU_MODE 1 (ESP32/STM32) можно выводить кириллицу напрямую: DrawPrintf(0, 0, "Привет!").
+В режиме TFT_PRINT_RU_MODE 0 (AVR) русский выводится через ID: DrawPrintf(0, 0, "Привет: [#1][#2][#3][#4][#5][#6]"); Где числа — это индексы букв в таблице шрифтов.
+
+void SetVerticalText(bool enable)
+Включает или выключает вертикальный вывод текста (буквы идут сверху вниз).
+
+СПРАЙТЫ (LiteSprite)
+
+Спрайты позволяют рисовать сложные сцены в оперативной памяти и выводить их на экран за один раз (без мерцания). Требуют включения TFT_USE_LITE_SPRITE.
+
+void LiteSprite(uint16_t* buffer, int16_t x, int16_t y, int16_t w, int16_t h)
+Активирует режим спрайта. Все последующие вызовы рисования (фигуры, текст) будут писать в буфер, а не на экран.
+buffer — ваш массив в RAM (выделяется вручную). x, y — позиция спрайта на экране. w, h — размеры.
+При активации буфер автоматически заполняется цветом, заданным в последнем DrawClear.
+
+void LiteSpriteEnd()
+Завершает работу со спрайтом и мгновенно выводит содержимое буфера на экран.
+
+void bufferPixel(int16_t x, int16_t y, uint16_t color)
+Позволяет напрямую записать цвет в конкретную точку буфера спрайта (с учетом смещения спрайта на экране).

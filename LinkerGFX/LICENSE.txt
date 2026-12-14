@@ -1,0 +1,63 @@
+LINKERGFX LICENSE v1.0
+
+Copyright (c) 2026 Limpo21 (github.com/Limpo21)
+
+This license is based on PolyForm Noncommercial 1.0.0
+(https://polyformproject.org/licenses/noncommercial/1.0.0)
+with a custom commercial-use clause added (Section 3).
+
+1. DEFINITIONS
+
+   "Product" means any software, firmware, executable image,
+   or device into which the Library (or a modified version
+   of it) is compiled, linked, or embedded — in whole or in part.
+
+   "Commercial Use" means any use primarily intended for
+   commercial advantage or monetary compensation, including
+   but not limited to:
+     - selling devices or firmware containing the Library;
+     - use inside a for-profit organization, even without
+       distribution;
+     - paid services or products built on the Library.
+
+   "Non-Commercial Use" means any use with no anticipated
+   commercial application: personal study, educational projects,
+   hobby projects, research, experimentation, and testing
+   for the benefit of public knowledge.
+
+2. NON-COMMERCIAL USE — PERMITTED
+
+   Anyone may use, copy, modify, and distribute the Library
+   free of charge for Non-Commercial Use, provided that:
+
+   a) this license notice and the copyright line are retained
+      in all copies and substantial portions of the source code;
+   b) modifications are marked as such and do not misrepresent
+      the origin of the Library.
+
+3. COMMERCIAL USE — ONLY UNDER TWO CONDITIONS
+
+   Commercial Use is permitted ONLY if one of the following
+   conditions is met:
+
+   a) Open-Source Path: the complete source code of the ENTIRE
+      Product containing the Library (including the user's own
+      code) is publicly distributed under this same license; OR
+
+   b) Permission Path: a separate written license is obtained
+      from the copyright holder.
+
+   Note: mere storage of unrelated works on the same medium
+   ("mere aggregation") does not make those works part of
+   the Product and is not subject to this clause.
+
+4. NO WARRANTY
+
+   The Library is provided "as is", without warranty of any kind.
+   In no event shall the copyright holder be liable for any claim,
+   damages, or other liability.
+
+5. CONTACT FOR COMMERCIAL LICENSING
+
+   For commercial licensing requests, please open an Issue at:
+   https://github.com/Limpo21/LinkerGFX/issues
