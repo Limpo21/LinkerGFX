@@ -11,7 +11,14 @@
 //  Do not remove this header.
 // ============================================================
 #include "LinkerGFX.h"
-#include <Arduino.h>
+#if defined(TFT_PLATFORM_NO_ARDUINO)
+    #include <stdint.h>
+    #include <stddef.h>
+    #include <string.h>
+    #include <stdarg.h>
+#else
+    #include <Arduino.h>
+#endif
 //=====================  Форматирование строки  ================ + ======= + === +                                                                  
 // |        |         |         |    0    |    1    |    2    |  //Значение|  №  |
 const uint8_t format_font3x7[][3] PROGMEM = {                    //- - - - +- - -+
