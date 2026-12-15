@@ -12,6 +12,14 @@
 // ============================================================
 
 #pragma once
+#if defined(TFT_PLATFORM_NO_ARDUINO)
+    #include <stdint.h>
+    #include <stddef.h>
+    #include <string.h>
+    #include <stdarg.h>
+#else
+    #include <Arduino.h>
+#endif
 
 #if PUSH_BUFFER
 template<typename Display>
