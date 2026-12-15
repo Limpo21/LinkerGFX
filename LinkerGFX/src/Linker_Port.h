@@ -33,7 +33,7 @@
 //  но мы хотим ОДИН код для всех платформ.
 // ============================================================
 
-#if defined(TFT_PLATFORM_BARE)
+#if defined(TFT_PLATFORM_NO_ARDUINO)
     #include <stdint.h>
     #include <stddef.h>
     #include <string.h>
