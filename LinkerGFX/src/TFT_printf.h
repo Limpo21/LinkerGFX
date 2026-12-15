@@ -12,7 +12,7 @@
 // ============================================================
 #pragma once
 
-#if !defined(TFT_PLATFORM_BARE)
+#if defined(TFT_PLATFORM_ARDUINO) || defined(TFT_PLATFORM_AVR) || defined(TFT_PLATFORM_ESP32)
     #include <Arduino.h>
 #endif
 
