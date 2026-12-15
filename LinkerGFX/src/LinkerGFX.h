@@ -50,14 +50,21 @@
     #define TFT_PLATFORM_BARE 1
 #endif
 
+// Общий флаг для платформ, не использующих Arduino.h
+#if defined(TFT_PLATFORM_BARE) || defined(TFT_PLATFORM_STM32)
+    #define TFT_PLATFORM_NO_ARDUINO 1
+#endif
+
 // ============================================================
 //  БАЗОВЫЕ ВКЛЮЧЕНИЯ
 // ============================================================
-#if defined(TFT_PLATFORM_BARE)
+#if defined(TFT_PLATFORM_NO_ARDUINO)
     #include <stdint.h>
     #include <stddef.h>
     #include <string.h>
     #include <stdarg.h>
+    #include <math.h>    // для cosf/sinf в DrawFigures
+    #include <stdlib.h>  // для abs
 #else
     #include <Arduino.h>
 #endif
